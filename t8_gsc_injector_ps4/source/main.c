@@ -1,3 +1,6 @@
+#include <stdint.h>
+#include <stddef.h>
+#include <string.h>
 #include <GoldHEN.h> // before main.h: types.h defines p and v as macros
 #include "../include/main.h"
 
