@@ -1,0 +1,38 @@
+name: Build PRX
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install compiler
+        run: sudo apt-get update && sudo apt-get install -y clang lld
+
+      - name: Get OpenOrbis toolchain and GoldHEN SDK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$HOME/oo"
+          gh release download --repo OpenOrbis/OpenOrbis-PS4-Toolchain --pattern '*.tar.gz' --dir "$HOME/dl"
+          for f in "$HOME"/dl/*.tar.gz; do tar -xzf "$f" -C "$HOME/oo"; done
+          ROOT=$(dirname "$(find "$HOME/oo" -name link.x | head -n1)")
+          chmod +x "$ROOT"/bin/linux/*
+          echo "OO_PS4_TOOLCHAIN=$ROOT" >> "$GITHUB_ENV"
+          git clone https://github.com/GoldHEN/GoldHEN_Plugins_SDK "$HOME/ghsdk"
+          echo "GOLDHEN_SDK=$HOME/ghsdk" >> "$GITHUB_ENV"
+
+      - name: Build SDK
+        run: make -C "$GOLDHEN_SDK"
+
+      - name: Build plugin
+        working-directory: t8_gsc_injector_ps4
+        run: |
+          mkdir -p release
+          make
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: t8-gsc-injector
+          path: t8_gsc_injector_ps4/release/*.prx
