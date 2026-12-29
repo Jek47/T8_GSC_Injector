@@ -75,7 +75,7 @@ s32 attr_public plugin_load(s32 argc, const char* argv[])
 		"Ported to BO4 by Jek47\n"
 		"\uF888 + \uF886/\uF887: select a gsc\n"
 		"\uF888 + \uF88D: inject\n"
-		"\uF888 + OPTIONS: toggle inputs on/off",
+		"\uF888 + OPTIONS: toggle on/off",
 		g_notif_pfx, VERSION);
 	notif(TEX_ICON_SYSTEM, intro);
 
