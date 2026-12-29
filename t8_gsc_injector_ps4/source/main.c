@@ -71,11 +71,11 @@ s32 attr_public plugin_load(s32 argc, const char* argv[])
 	// one startup message (its own buffer: g_notif_str is too small)
 	char intro[512];
 	snprintf(intro, sizeof(intro),
-		"%s v.%s\nMade with ❤️ by 0xEB_0xFE\n"
-		"Ported to BO4 by Jek47\n"
-		"\uF888 + \uF88D: inject\n"
+		"%s\nMade with ❤️ by 0xEB_0xFE\n"
+		"Ported to BO4 by Jek47\n\n"
 		"\uF888 + \uF886/\uF887: select a gsc\n"
-		"\uF888 + OPTIONS: toggle inputs",
+		"\uF888 + \uF88D: inject\n"
+		"\uF888 + OPTIONS: toggle inputs on/off",
 		g_notif_pfx, VERSION);
 	notif(TEX_ICON_SYSTEM, intro);
 
