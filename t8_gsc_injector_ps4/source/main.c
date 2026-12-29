@@ -68,14 +68,16 @@ s32 attr_public plugin_load(s32 argc, const char* argv[])
 	
 	HOOK32(scePadReadState);
 
-	snprintf(g_notif_str, sizeof(g_notif_str),  "%s\n\nMade with ❤️ by 0xEB_0xFE\nv.%s", g_notif_pfx, VERSION);
-    notif(TEX_ICON_SYSTEM, g_notif_str);
-	sleep(1);
-	snprintf(g_notif_str, sizeof(g_notif_str),  "%s\n\nL1 + R3 to inject\n\nL1 + <-/-> to select a gsc", g_notif_pfx);
-    notif(TEX_ICON_SYSTEM, g_notif_str);
-	sleep(1);
-	snprintf(g_notif_str, sizeof(g_notif_str), "%s\n\nL1 + OPTIONS to toggle injection/gsc switch inputs listenning", g_notif_pfx);
-	notif(TEX_ICON_SYSTEM, g_notif_str);
+	// one startup message (its own buffer: g_notif_str is too small)
+	char intro[512];
+	snprintf(intro, sizeof(intro),
+		"%s v.%s\nMade with ❤️ by 0xEB_0xFE\n"
+		"Ported to BO4 by Jek47\n"
+		"\uF888 + \uF88D: inject\n"
+		"\uF888 + \uF886/\uF887: select a gsc\n"
+		"\uF888 + OPTIONS: toggle inputs",
+		g_notif_pfx, VERSION);
+	notif(TEX_ICON_SYSTEM, intro);
 
 	return 0;
 }
@@ -142,7 +144,13 @@ static v do_inject()
 		const char* hook = "";
 		T8Result r = t8_inject(pool, data, file_size, &hook);
 		if (r == T8_OK)
-			say("Successfully injected, hooked", hook);
+		{
+			const char* slash = strrchr(g_current_gsc_str, '/');
+			const char* name = slash ? slash + 1 : g_current_gsc_str;
+			char done[512];
+			snprintf(done, sizeof(done), "%s\n\nInjected: %s\nHooked: %s", g_notif_pfx, name, hook);
+			notif(TEX_ICON_SYSTEM, done);
+		}
 		else
 			say("Injection failed", t8_strerror(r));
 	}
@@ -178,7 +186,7 @@ v switch_gsc(u8 next_or_prev)
 			else
 				g_current_gsc_index = 0;
         	strcpy(g_current_gsc_str, g_files_strarr[g_current_gsc_index]);
-			snprintf(g_notif_str, sizeof(g_notif_str), "%s\n\n->\n%s", g_notif_pfx, g_current_gsc_str);
+			snprintf(g_notif_str, sizeof(g_notif_str), "%s\n\n→\n%s", g_notif_pfx, g_current_gsc_str);
 			break;
         default:
             if (g_current_gsc_index > 0 && g_current_gsc_index < g_files_count)
@@ -186,7 +194,7 @@ v switch_gsc(u8 next_or_prev)
             else
                 g_current_gsc_index = g_files_count - 1;
 			strcpy(g_current_gsc_str, g_files_strarr[g_current_gsc_index]);
-            snprintf(g_notif_str, sizeof(g_notif_str), "%s\n\n<-\n%s", g_notif_pfx, g_current_gsc_str);
+            snprintf(g_notif_str, sizeof(g_notif_str), "%s\n\n←\n%s", g_notif_pfx, g_current_gsc_str);
 			break;
     }
 
