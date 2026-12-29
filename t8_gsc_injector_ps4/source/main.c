@@ -72,7 +72,7 @@ s32 attr_public plugin_load(s32 argc, const char* argv[])
 	char intro[512];
 	snprintf(intro, sizeof(intro),
 		"%s\nMade with ❤️ by 0xEB_0xFE\n"
-		"Ported to BO4 by Jek47\n\n"
+		"Ported to BO4 by Jek47\n"
 		"\uF888 + \uF886/\uF887: select a gsc\n"
 		"\uF888 + \uF88D: inject\n"
 		"\uF888 + OPTIONS: toggle inputs on/off",
@@ -148,7 +148,7 @@ static v do_inject()
 			const char* slash = strrchr(g_current_gsc_str, '/');
 			const char* name = slash ? slash + 1 : g_current_gsc_str;
 			char done[512];
-			snprintf(done, sizeof(done), "%s\n\nInjected: %s\nHooked: %s", g_notif_pfx, name, hook);
+			snprintf(done, sizeof(done), "%s\n\nInjected: %s\n\nHooked: %s", g_notif_pfx, name, hook);
 			notif(TEX_ICON_SYSTEM, done);
 		}
 		else
