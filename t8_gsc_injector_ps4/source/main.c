@@ -186,7 +186,7 @@ v switch_gsc(u8 next_or_prev)
 			else
 				g_current_gsc_index = 0;
         	strcpy(g_current_gsc_str, g_files_strarr[g_current_gsc_index]);
-			snprintf(g_notif_str, sizeof(g_notif_str), "%s\n\n→\n%s", g_notif_pfx, g_current_gsc_str);
+			snprintf(g_notif_str, sizeof(g_notif_str), "%s\n\n\uF887\n%s", g_notif_pfx, g_current_gsc_str);
 			break;
         default:
             if (g_current_gsc_index > 0 && g_current_gsc_index < g_files_count)
@@ -194,7 +194,7 @@ v switch_gsc(u8 next_or_prev)
             else
                 g_current_gsc_index = g_files_count - 1;
 			strcpy(g_current_gsc_str, g_files_strarr[g_current_gsc_index]);
-            snprintf(g_notif_str, sizeof(g_notif_str), "%s\n\n←\n%s", g_notif_pfx, g_current_gsc_str);
+            snprintf(g_notif_str, sizeof(g_notif_str), "%s\n\n\uF886\n%s", g_notif_pfx, g_current_gsc_str);
 			break;
     }
 
